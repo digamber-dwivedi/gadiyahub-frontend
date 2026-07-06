@@ -1,0 +1,48 @@
+node_modules
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# Next.js build output
+.next
+out
+
+# Local environment files
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+logs
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Editor / OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Cache
+.cache
+.next/cache
+
+# Testing / coverage
+coverage
+*.lcov
+
+# Docker itself
+Dockerfile
+.dockerignore
+
+# Misc
+*.swp
+*.swo

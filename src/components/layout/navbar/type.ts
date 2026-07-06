@@ -1,0 +1,1 @@
+export type SearchType = "new" | "used" | "electric";

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleResolution": "node", // ts-node ke liye compatible
+    "noEmit": false,
+    "isolatedModules": false,
+    "module": "commonjs" // ts-node ke liye safe choice
+  }
+}

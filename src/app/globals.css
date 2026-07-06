@@ -1,0 +1,791 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+:root {
+  --color-primary-50: #e3eaf8;
+  --color-primary-100: #c2d0f0;
+  --color-primary-200: #99afe4;
+  --color-primary-300: #708eda;
+  --color-primary-400: #4974d1;
+  --color-primary-500: #20569c; /* base color */
+  --color-primary-600: #1b4a82;
+  --color-primary-700: #153a63;
+  --color-primary-800: #102b46;
+  --color-primary-900: #0a1b27;
+  --color-primary-content: #ffffff;
+
+  --color-primary: var(--color-primary-500);
+
+  --color-success-50: #c8f0c8;
+  --color-success-100: #91e391;
+  --color-success-200: #5cd65c;
+  --color-success-300: #2ac92a;
+  --color-success-400: #12b812;
+  --color-success-500: #009000;
+  --color-success-600: #007600;
+  --color-success-700: #005c00;
+  --color-success-800: #004300;
+  --color-success-900: #002900;
+  --color-success-content: #ffffff;
+
+  --color-success: var(--color-success-500);
+}
+
+.btn-link.btn-primary:hover {
+  color: #20569c;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  .no-spinner::-webkit-inner-spin-button,
+  .no-spinner::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .no-spinner {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Google Translate select custom style */
+#google_translate_element select {
+  background-color: transparent;
+  color: #1f2937;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.goog-logo-link {
+  display: none !important;
+}
+.goog-te-gadget {
+  font-size: 0 !important;
+}
+.goog-te-gadget-simple {
+  display: flex !important;
+  border: unset !important;
+}
+#google_translate_element select:hover {
+  color: #2563eb;
+}
+.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed {
+  display: flex;
+}
+
+/* Range Slider (Primary) */
+.range-slider-primary {
+  --slider-track-color: #02569c !important;
+  --slider-range-color: #02569c !important;
+  --slider-thumb-color: #02569c !important;
+}
+
+/* Range Slider (Success Green) */
+.range-slider-success {
+  --slider-track-color: #179b34 !important;
+  --slider-range-color: #179b34 !important;
+  --slider-thumb-color: #179b34 !important;
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   CKEditor Rendered Content – Website Styles
+   Applied to: .ck-rendered wrapper div
+   Design System: Tailwind + DaisyUI + Custom Primary/Success vars
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Base Reset & Typography ──────────────────────────────────────────── */
+.ck-rendered {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #1f2937; /* gray-800 */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.ck-rendered > *:first-child {
+  margin-top: 0;
+}
+
+.ck-rendered > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── Headings ─────────────────────────────────────────────────────────── */
+.ck-rendered h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.5em 0 0.6em;
+  color: #111827;
+}
+
+.ck-rendered h2 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.4em 0 0.5em;
+  color: #1f2937;
+}
+
+.ck-rendered h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.3em 0 0.45em;
+  color: #1f2937;
+}
+
+.ck-rendered h4 {
+  font-size: 1.175rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 1.2em 0 0.4em;
+  color: #374151;
+}
+
+.ck-rendered h5 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 1.1em 0 0.35em;
+  color: #374151;
+}
+
+.ck-rendered h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 1em 0 0.3em;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Paragraphs ───────────────────────────────────────────────────────── */
+.ck-rendered p {
+  margin: 0.75em 0;
+}
+
+/* ─── Links ────────────────────────────────────────────────────────────── */
+.ck-rendered a {
+  color: var(--color-primary, #20569c);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.ck-rendered a:hover {
+  color: var(--color-primary-600, #1b4a82);
+  text-decoration-thickness: 2px;
+}
+
+/* ─── Bold / Italic / Underline / Strikethrough / Sub / Sup / Code ───── */
+.ck-rendered strong,
+.ck-rendered b {
+  font-weight: 700;
+  color: #111827;
+}
+
+.ck-rendered em,
+.ck-rendered i {
+  font-style: italic;
+}
+
+.ck-rendered u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ck-rendered s,
+.ck-rendered del {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.ck-rendered sub {
+  vertical-align: sub;
+  font-size: 0.75em;
+}
+
+.ck-rendered sup {
+  vertical-align: super;
+  font-size: 0.75em;
+}
+
+.ck-rendered code {
+  background: #f3f4f6;
+  color: #dc2626;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.875em;
+  border: 1px solid #e5e7eb;
+}
+
+/* ─── Blockquote ───────────────────────────────────────────────────────── */
+.ck-rendered blockquote {
+  border-left: 4px solid #9ca3af;
+  background: #f3f4f6;
+  padding: 1em 1.25em;
+  margin: 1.25em 0;
+  border-radius: 0 8px 8px 0;
+  color: #374151;
+  font-style: italic;
+}
+
+.ck-rendered blockquote p {
+  margin: 0.4em 0;
+}
+
+/* ─── Code Block (pre) ─────────────────────────────────────────────────── */
+.ck-rendered pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 1.25em 1.5em;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1.25em 0;
+  border: 1px solid #334155;
+}
+
+.ck-rendered pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* ─── Unordered Lists ──────────────────────────────────────────────────── */
+.ck-rendered ul {
+  list-style-type: disc;
+  padding-left: 1.75em;
+  margin: 0.75em 0;
+}
+
+.ck-rendered ul ul {
+  list-style-type: circle;
+}
+
+.ck-rendered ul ul ul {
+  list-style-type: square;
+}
+
+/* ─── Ordered Lists ────────────────────────────────────────────────────── */
+.ck-rendered ol {
+  list-style-type: decimal;
+  padding-left: 1.75em;
+  margin: 0.75em 0;
+}
+
+.ck-rendered ol ol {
+  list-style-type: lower-alpha;
+}
+
+.ck-rendered ol ol ol {
+  list-style-type: lower-roman;
+}
+
+/* ─── Common List Item ─────────────────────────────────────────────────── */
+.ck-rendered li {
+  margin: 0.35em 0;
+  padding-left: 0.25em;
+}
+
+.ck-rendered li p {
+  margin: 0.2em 0;
+}
+
+/* ─── List Style Types (CKEditor list-style-type inline) ───────────────── */
+/* CKEditor applies style="list-style-type:..." inline, those will work
+   automatically. These are fallback classes if used. */
+.ck-rendered ul[style*="list-style-type:circle"] {
+  list-style-type: circle;
+}
+.ck-rendered ul[style*="list-style-type:square"] {
+  list-style-type: square;
+}
+.ck-rendered ol[style*="list-style-type:lower-alpha"] {
+  list-style-type: lower-alpha;
+}
+.ck-rendered ol[style*="list-style-type:lower-roman"] {
+  list-style-type: lower-roman;
+}
+.ck-rendered ol[style*="list-style-type:upper-alpha"] {
+  list-style-type: upper-alpha;
+}
+.ck-rendered ol[style*="list-style-type:upper-roman"] {
+  list-style-type: upper-roman;
+}
+
+/* ─── Todo List ────────────────────────────────────────────────────────── */
+.ck-rendered .todo-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ck-rendered .todo-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin: 0.4em 0;
+}
+
+.ck-rendered .todo-list li label {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 0.15em;
+}
+
+.ck-rendered .todo-list li label input[type="checkbox"] {
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: #4b5563;
+  cursor: pointer;
+}
+
+.ck-rendered .todo-list li.todo-list__label__description—checked span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ─── Tables ───────────────────────────────────────────────────────────── */
+.ck-rendered .table,
+.ck-rendered table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25em 0;
+  font-size: 0.9375rem;
+  overflow-x: auto;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .ck-rendered .table,
+  .ck-rendered table {
+    display: table;
+  }
+}
+
+.ck-rendered table thead tr {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.ck-rendered table th {
+  padding: 0.75em 1em;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  border: 1px solid #d1d5db;
+}
+
+.ck-rendered table td {
+  padding: 0.65em 1em;
+  border: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.ck-rendered table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.ck-rendered table tbody tr:hover {
+  background: #f3f4f6;
+}
+
+/* Table caption */
+.ck-rendered table caption,
+.ck-rendered figcaption {
+  caption-side: bottom;
+  font-size: 0.85rem;
+  color: #6b7280;
+  padding: 0.5em 0;
+  text-align: center;
+  font-style: italic;
+}
+
+/* CKEditor table properties – background/border colors come inline,
+   these just ensure consistent padding & radius */
+.ck-rendered figure.table {
+  margin: 1.25em 0;
+  overflow-x: auto;
+}
+
+/* ─── Images ───────────────────────────────────────────────────────────── */
+.ck-rendered figure.image,
+.ck-rendered .image {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.ck-rendered figure.image img,
+.ck-rendered .image img,
+.ck-rendered img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* Image styles from CKEditor */
+.ck-rendered .image-style-block-align-left,
+.ck-rendered .image-style-align-left {
+  float: left;
+  margin: 0.5em 1.25em 0.75em 0;
+}
+
+.ck-rendered .image-style-block-align-right,
+.ck-rendered .image-style-align-right {
+  float: right;
+  margin: 0.5em 0 0.75em 1.25em;
+}
+
+.ck-rendered .image-style-side {
+  float: right;
+  margin: 0.5em 0 0.75em 1.25em;
+  max-width: 50%;
+}
+
+.ck-rendered .image-inline {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0.25em;
+}
+
+.ck-rendered .image-style-block-align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Image caption */
+.ck-rendered figure.image figcaption {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.5em;
+  font-style: italic;
+}
+
+/* Image resize – CKEditor sets width inline, respect it */
+.ck-rendered figure.image[style*="width"] {
+  display: inline-block;
+}
+
+/* Clearfix for floated images */
+.ck-rendered::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ─── Media Embed ──────────────────────────────────────────────────────── */
+.ck-rendered .media,
+.ck-rendered figure.media {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.ck-rendered .media .ck-media__wrapper,
+.ck-rendered figure.media div[data-oembed-url] {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ck-rendered .media iframe,
+.ck-rendered figure.media iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* ─── HTML Embed ───────────────────────────────────────────────────────── */
+.ck-rendered div[data-html-embed],
+.ck-rendered .raw-html-embed {
+  margin: 1.25em 0;
+  padding: 1em;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  overflow-x: auto;
+}
+
+/* ─── Horizontal Line ──────────────────────────────────────────────────── */
+.ck-rendered hr {
+  border: none;
+  border-top: 2px solid #e5e7eb;
+  margin: 2em 0;
+}
+
+/* ─── Page Break ───────────────────────────────────────────────────────── */
+.ck-rendered .page-break {
+  page-break-after: always;
+  border: none;
+  margin: 2em 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.ck-rendered .page-break::before,
+.ck-rendered .page-break::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed #d1d5db;
+}
+
+/* ─── Alignment ────────────────────────────────────────────────────────── */
+.ck-rendered [style*="text-align:left"],
+.ck-rendered .text-left {
+  text-align: left;
+}
+
+.ck-rendered [style*="text-align:center"],
+.ck-rendered .text-center {
+  text-align: center;
+}
+
+.ck-rendered [style*="text-align:right"],
+.ck-rendered .text-right {
+  text-align: right;
+}
+
+.ck-rendered [style*="text-align:justify"],
+.ck-rendered .text-justify {
+  text-align: justify;
+}
+
+/* ─── Indent ───────────────────────────────────────────────────────────── */
+/* CKEditor uses inline margin-left for indent, this just ensures it works */
+.ck-rendered [style*="margin-left"] {
+  /* inline styles apply automatically */
+}
+
+/* ─── Highlight Markers ────────────────────────────────────────────────── */
+.ck-rendered .marker-yellow {
+  background-color: #fff176;
+  padding: 0.05em 0.15em;
+  border-radius: 2px;
+}
+.ck-rendered .marker-green {
+  background-color: rgb(25, 156, 25);
+  color: #fff;
+  padding: 0.05em 0.15em;
+  border-radius: 2px;
+}
+.ck-rendered .marker-blue {
+  background-color: #42a5f5;
+  color: #fff;
+  padding: 0.05em 0.15em;
+  border-radius: 2px;
+}
+.ck-rendered .marker-pink {
+  background-color: #f48fb1;
+  padding: 0.05em 0.15em;
+  border-radius: 2px;
+}
+.ck-rendered .marker-orange {
+  background-color: #ffb74d;
+  padding: 0.05em 0.15em;
+  border-radius: 2px;
+}
+.ck-rendered .marker-purple {
+  background-color: #ba68c8;
+  color: #fff;
+  padding: 0.05em 0.15em;
+  border-radius: 2px;
+}
+
+/* ─── Highlight Pens ───────────────────────────────────────────────────── */
+.ck-rendered .pen-red {
+  color: hsl(343, 82%, 58%);
+}
+.ck-rendered .pen-blue {
+  color: #1565c0;
+}
+.ck-rendered .pen-black {
+  color: #000000;
+}
+.ck-rendered .pen-green {
+  color: #2e7d32;
+}
+
+/* ─── Custom Styles (from editor style definitions) ────────────────────── */
+.ck-rendered .info-box {
+  background: #f3f4f6;
+  border-left: 4px solid #6b7280;
+  padding: 1em 1.25em;
+  border-radius: 0 8px 8px 0;
+  margin: 1em 0;
+  color: #374151;
+}
+
+.ck-rendered .highlight-quote {
+  background: linear-gradient(135deg, #f3f4f6, #f9fafb);
+  border-left: 4px solid #9ca3af;
+  padding: 1.25em 1.5em;
+  border-radius: 0 10px 10px 0;
+  margin: 1.25em 0;
+  font-style: italic;
+  color: #374151;
+  position: relative;
+}
+
+.ck-rendered .highlight-quote::before {
+  content: "\201C";
+  font-size: 3em;
+  position: absolute;
+  top: -0.1em;
+  left: 0.15em;
+  color: #d1d5db;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.ck-rendered .code-block {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 1.25em 1.5em;
+  border-radius: 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+/* ─── Bookmark ─────────────────────────────────────────────────────────── */
+.ck-rendered a[id]:not([href]) {
+  display: inline;
+}
+
+/* ─── Mention ──────────────────────────────────────────────────────────── */
+.ck-rendered .mention {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* ─── Language Marker ──────────────────────────────────────────────────── */
+.ck-rendered [lang] {
+  /* Browser handles text shaping; no special styling needed */
+}
+
+/* ─── Font Size (inline from editor) ───────────────────────────────────── */
+/* CKEditor sets font-size inline. Ensure very small/large sizes stay
+   readable on mobile. */
+@media (max-width: 639px) {
+  .ck-rendered [style*="font-size"] {
+    word-break: break-word;
+  }
+}
+
+/* ─── Responsive Overrides ─────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .ck-rendered {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .ck-rendered h1 {
+    font-size: 1.625rem;
+  }
+  .ck-rendered h2 {
+    font-size: 1.375rem;
+  }
+  .ck-rendered h3 {
+    font-size: 1.2rem;
+  }
+  .ck-rendered h4 {
+    font-size: 1.075rem;
+  }
+
+  .ck-rendered pre {
+    padding: 0.85em 1em;
+    font-size: 0.8125rem;
+  }
+
+  .ck-rendered table {
+    font-size: 0.85rem;
+  }
+
+  .ck-rendered table th,
+  .ck-rendered table td {
+    padding: 0.5em 0.65em;
+  }
+
+  .ck-rendered .image-style-side,
+  .ck-rendered .image-style-align-left,
+  .ck-rendered .image-style-align-right,
+  .ck-rendered .image-style-block-align-left,
+  .ck-rendered .image-style-block-align-right {
+    float: none;
+    margin: 1em auto;
+    max-width: 100%;
+    display: block;
+  }
+
+  .ck-rendered blockquote {
+    padding: 0.75em 1em;
+  }
+}
+
+/* ─── Print Styles ─────────────────────────────────────────────────────── */
+@media print {
+  .ck-rendered {
+    color: #000;
+    font-size: 12pt;
+  }
+
+  .ck-rendered a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .ck-rendered pre {
+    background: #f5f5f5;
+    color: #000;
+    border: 1px solid #ccc;
+  }
+
+  .ck-rendered table thead tr {
+    background: #ddd;
+    color: #000;
+  }
+
+  .ck-rendered img {
+    max-width: 100% !important;
+  }
+}

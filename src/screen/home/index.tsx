@@ -1,0 +1,17 @@
+export { default as Banner } from "./banner";
+export { default as CategorySlider } from "./UsedVehicleCategory";
+export { default as ElectricVehicleSlider } from "./ElectricVehicleSlider";
+export { default as SellVehicleSection } from "./SellVehicleSection";
+export { default as PerfectChoice } from "./PerfectChoice";
+export { default as UsedVehicleModel } from "./UsedVehicleModel";
+export { default as VehicleGallerySlider } from "./VehicleGallerySlider";
+export { default as RecommendedVehicles } from "./RecommendedVehicles";
+export { default as VehicleBrands } from "./VehicleBrands";
+export { default as VehicleComparison } from "./VehicleComparison";
+export { default as VehiclePrices } from "./VehiclePrices";
+export { default as TwoWheelerGallery } from "./TwoWheelerGallery";
+export { default as GallerFourWheeler } from "./GallerFourWheeler";
+export { default as ExploreFourVehicle } from "./ExploreFourVehicle";
+export { default as Tractors } from "./Tractors";
+export { default as FeaturedVehicle } from "./FeaturedVehicle";
+export { default as CVGallerySlider } from "./cv_gallery/CVGallerySlider";
