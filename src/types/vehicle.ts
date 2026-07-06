@@ -1,5 +1,6 @@
 export interface Vehicle {
   slug: string;
+  categoryName?: string;
   name?: string;
   imagePath?: string;
   minPrice?: number;
@@ -27,6 +28,7 @@ export interface ExploreVehicleCardProps {
 
 export interface VehiclePrice {
   slug: string;
+  categoryName?: string;
   name: string;
   minPrice: number;
   maxPrice: number;

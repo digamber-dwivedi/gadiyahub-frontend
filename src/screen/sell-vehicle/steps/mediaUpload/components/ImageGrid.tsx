@@ -1,6 +1,16 @@
 import { MdDelete } from "react-icons/md";
 import { FiLoader } from "react-icons/fi";
-import { ImageGridProps } from "@/screen/sell-vehicle/type";
+interface ImageGridProps {
+  images: File[];
+  previewUrls?: string[];
+  uploadProgressMap?: Record<string, number>;
+  sizeStatMap?: Record<string, { origBytes: number; compBytes: number }>;
+  onDelete: (index: number) => void;
+  isSequencing?: boolean;
+  sequenceMap?: Record<number, number>;
+  onSequenceSelect?: (index: number) => void;
+  onImageClick?: (index: number) => void;
+}
 
 export default function ImageGrid({
   images,
@@ -72,7 +82,7 @@ export default function ImageGrid({
             {/* Overlay for reorder select */}
             {isSequencing && (
               <button
-                onClick={() => onSequenceSelect(index)}
+                onClick={() => onSequenceSelect?.(index)}
                 className="absolute inset-0 w-full h-full bg-black/10"
                 aria-label={`Select image ${index + 1} for sequencing`}
                 type="button"

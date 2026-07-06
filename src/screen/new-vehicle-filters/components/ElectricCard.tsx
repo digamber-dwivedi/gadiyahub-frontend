@@ -5,6 +5,8 @@ import { ElectricCarCardProps } from "../../electric-vehicle-filter/type";
 
 const ElectricCard = ({
   id,
+  categoryName,
+  slug,
   name,
   minPrice,
   maxPrice,
@@ -21,7 +23,7 @@ const ElectricCard = ({
     <div className="relative bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
       {/* Image */}
       <Link
-        href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(id)}?type=${type}`}
+        href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(categoryName, slug)}?type=${type}`}
         className="block relative"
       >
         <div className="w-full overflow-hidden">
@@ -57,7 +59,7 @@ const ElectricCard = ({
             Compare
           </Link>
           <Link
-            href={`${APP_ROUTES.NEW_VEHICLE_MODEL_VARIANTS(id)}?type=${type}`}
+            href={`${APP_ROUTES.NEW_VEHICLE_MODEL_VARIANTS(categoryName, slug)}?type=${type}`}
             className="w-1/2 text-sm text-center font-medium py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all duration-300"
           >
             {totalVariants} Variants

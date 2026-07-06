@@ -6,7 +6,7 @@ import { APP_ROUTES } from "@/shared/constants";
 import { ElectricCardProps } from "../type";
 
 const ElectricCard: React.FC<ElectricCardProps> = ({ vehicle }) => {
-  const { id, name = "Electric Vehicle" } = vehicle;
+  const { slug, categoryName, name = "Electric Vehicle" } = vehicle;
   const type = "electric";
 
   const min = (vehicle?.minPrice / 100000).toFixed(2);
@@ -15,7 +15,7 @@ const ElectricCard: React.FC<ElectricCardProps> = ({ vehicle }) => {
   return (
     <div className="relative bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
       <Link
-        href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(id)}?type=${type}`}
+        href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(categoryName || "", slug)}?type=${type}`}
         className="block relative"
       >
         <div className="w-full overflow-hidden">
@@ -36,13 +36,13 @@ const ElectricCard: React.FC<ElectricCardProps> = ({ vehicle }) => {
         <p className="text-primary font-semibold"> ₹{min}L - ₹{max}L</p>
         <div className="flex gap-2 pt-2">
           <Link
-            href={`${APP_ROUTES.COMPARISON}?modelId=${id}`}
+            href={`${APP_ROUTES.COMPARISON}?modelId=${slug}`}
             className="w-1/2 text-sm text-center font-medium py-1.5 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition"
           >
             Compare
           </Link>
           <Link
-            href={`${APP_ROUTES.NEW_VEHICLE_MODEL_VARIANTS(id)}?type=${type}`}
+            href={`${APP_ROUTES.NEW_VEHICLE_MODEL_VARIANTS(categoryName || "", slug)}?type=${type}`}
             className="w-1/2 text-sm text-center font-medium py-1.5 bg-primary text-white rounded-lg hover:bg-primary-dark transition"
           >
             {vehicle?.totalVariants} Variants

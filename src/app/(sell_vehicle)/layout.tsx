@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import { Providers } from "../(main)/providers";
+import PublicProviders from "../(main)/providers";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
 export const metadata: Metadata = {
   title: "GadiyaHub",
@@ -24,7 +24,7 @@ export default function RootLayout({
       </head>
       <body className="bg-base-100 text-base-content">
         {/* <AnalyticsWrapper /> */}
-        <Providers>{children}</Providers>
+        <PublicProviders>{children}</PublicProviders>
       </body>
     </html>
   );

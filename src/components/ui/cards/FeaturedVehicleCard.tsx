@@ -14,7 +14,7 @@ const FeaturedVehicleCard: React.FC<ExploreVehicleCardProps> = ({
     <VehicleCardBase
       image={vehicle.imagePath || ""}
       title={vehicle.name}
-      link={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(vehicle.id || "")}?type=${"new"}`}
+      link={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(vehicle.categoryName, vehicle.slug)}?type=${"new"}`}
       tag={
         vehicle?.emi_StartFrom && vehicle?.emi_StartFrom > 0 ? (
           <span className="badge badge-soft badge-sm !bg-white !text-black rounded-full shadow font-medium">

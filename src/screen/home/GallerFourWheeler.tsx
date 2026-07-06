@@ -56,9 +56,7 @@ const GallerFourWheeler = () => {
                   onMouseLeave={() => setActiveIndex(null)}
                 >
                   <Link
-                    href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(
-                      item.id || ""
-                    )}?type=${"new"}`}
+                    href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(item.categoryName, item.slug)}?type=${"new"}`}
                   >
                     <CardLazyImage
                       src={item.imagePath}
@@ -98,9 +96,7 @@ const GallerFourWheeler = () => {
             renderSlide={(item) => (
               <div className="relative bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-lg overflow-hidden cursor-pointer group">
                 <Link
-                  href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(
-                    item.id || ""
-                  )}?type=${"new"}`}
+                  href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(item.categoryName, item.slug)}?type=${"new"}`}
                 >
                   <div className="w-full overflow-hidden rounded-t-xl md:h-70 sm:h-65 h-50">
                     <CardLazyImage

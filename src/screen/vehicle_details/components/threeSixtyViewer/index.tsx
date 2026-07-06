@@ -160,7 +160,7 @@ const Image360Viewer: React.FC<Image360ViewerProps> = ({
     setIsFullscreen(true);
 
     try {
-      const screenOrientation = screen?.orientation;
+      const screenOrientation = screen?.orientation as any;
 
       if (screenOrientation && typeof screenOrientation.lock === "function") {
         await screenOrientation.lock("landscape");
@@ -180,7 +180,7 @@ const Image360Viewer: React.FC<Image360ViewerProps> = ({
     setIsFullscreen(false);
 
     try {
-      const screenOrientation = screen?.orientation;
+      const screenOrientation = screen?.orientation as any;
 
       if (screenOrientation && typeof screenOrientation.unlock === "function") {
         screenOrientation.unlock();

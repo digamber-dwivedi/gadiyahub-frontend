@@ -48,6 +48,8 @@ export interface CarGridProps {
 
 export interface newCarCardProps {
   id: number;
+  categoryName: string;
+  slug: string;
   name: string;
   minPrice: number;
   maxPrice: number;

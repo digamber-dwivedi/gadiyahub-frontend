@@ -16,7 +16,8 @@ const RecommendedVehicleCard: React.FC<RecommendedVehicleCardProps> = ({
     name = "Unknown",
     minPrice = 0,
     maxPrice = 0,
-    id,
+    slug,
+    categoryName,
     emi_StartFrom = 0,
   } = vehicle;
 
@@ -31,8 +32,8 @@ const RecommendedVehicleCard: React.FC<RecommendedVehicleCardProps> = ({
           </span>
         ) : null
       }
-      // link={APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(id || "")}
-      imgLink={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(id || "")}?type=${"new"}`}
+      // link={APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(categoryName || "", slug)}
+      imgLink={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(categoryName || "", slug)}?type=${"new"}`}
     >
       <div className="inline-block text-primary font-bold sm:text-xl text-sm">
         {minPrice || maxPrice
@@ -46,7 +47,7 @@ const RecommendedVehicleCard: React.FC<RecommendedVehicleCardProps> = ({
 
       <Link
         className="w-full btn btn-outline btn-primary btn-sm md:btn-md mb-2 flex items-center justify-center gap-1"
-        href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(id || "")}?type=${"new"}`}
+        href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(categoryName || "", slug)}?type=${"new"}`}
       >
         View Details <FaArrowRight />
       </Link>

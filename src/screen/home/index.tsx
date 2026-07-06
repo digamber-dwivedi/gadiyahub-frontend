@@ -4,7 +4,6 @@ export { default as ElectricVehicleSlider } from "./ElectricVehicleSlider";
 export { default as SellVehicleSection } from "./SellVehicleSection";
 export { default as PerfectChoice } from "./PerfectChoice";
 export { default as UsedVehicleModel } from "./UsedVehicleModel";
-export { default as VehicleGallerySlider } from "./VehicleGallerySlider";
 export { default as RecommendedVehicles } from "./RecommendedVehicles";
 export { default as VehicleBrands } from "./VehicleBrands";
 export { default as VehicleComparison } from "./VehicleComparison";

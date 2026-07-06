@@ -6,11 +6,12 @@ import { BsSpeedometer2 } from "react-icons/bs";
 import { PiEngine } from "react-icons/pi";
 import { formatPrice } from "@/shared/utils/FormatPrice";
 import { useState } from "react";
-import { buildVariantComparisonPath } from "@/shared";
-import { useVehicleVariantByModelLazyQuery } from "@/redux/services/new_vehicle";
+
 
 const NewVehicleCard = ({
   id,
+  categoryName,
+  slug,
   name,
   milage,
   cc,
@@ -22,33 +23,12 @@ const NewVehicleCard = ({
 }: newCarCardProps) => {
   const type = "new";
 
-  const [getVariants] = useVehicleVariantByModelLazyQuery();
-  const [loadingCompare, setLoadingCompare] = useState(false);
-
-  const handleAddToCompare = async () => {
-    setLoadingCompare(true);
-    try {
-      const res = await getVariants({ id }).unwrap();
-      if (res?.data && res.data.length > 0) {
-        const variantId = res.data[0].id;
-        window.location.href = `${
-          APP_ROUTES.COMPARISON
-        }/${buildVariantComparisonPath([variantId])}`;
-      } else {
-        alert("No variants found for this model.");
-      }
-    } catch (err) {
-      console.error("Error fetching variants:", err);
-    } finally {
-      setLoadingCompare(false);
-    }
-  };
 
   return (
     <div
       className={`relative  rounded-2xl border shadow-md overflow-hidden transition duration-300 bg-white border-gray-200`}
     >
-      <Link href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(id)}?type=${type}`}>
+      <Link href={`${APP_ROUTES.NEW_VEHICLE_MODEL_DETAILS(categoryName, slug)}?type=${type}`}>
         <div className="group">
           <div className="w-full overflow-hidden bg-gray-50">
             <CardLazyImage src={imagePath} alt={name} />
@@ -71,7 +51,7 @@ const NewVehicleCard = ({
             ₹{formatPrice(minPrice)} - ₹{formatPrice(maxPrice)}
           </div>
           <a
-            href={`${APP_ROUTES.GET_ON_ROAD_PRICE(id)}?type=${type}`}
+            href={`${APP_ROUTES.ON_ROAD_PRICE(categoryName, slug)}?type=${type}`}
             className="text-xs font-semibold text-blue-600 hover:text-blue-700 relative group underline truncate"
           >
             Get on Road price
@@ -92,15 +72,8 @@ const NewVehicleCard = ({
         </div>
 
         <div className="flex justify-between gap-2 pt-2">
-          <button
-            onClick={handleAddToCompare}
-            className={`w-1/2 btn btn-sm rounded-xl btn-outline border-primary text-primary hover:bg-primary hover:text-white`}
-            disabled={loadingCompare}
-          >
-            {loadingCompare ? "Loading..." : "Add to compare"}
-          </button>
           <Link
-            href={`${APP_ROUTES.NEW_VEHICLE_MODEL_VARIANTS(id)}?type=${type}`}
+            href={`${APP_ROUTES.NEW_VEHICLE_MODEL_VARIANTS(categoryName, slug)}?type=${type}`}
             className={`w-1/2 btn btn-sm rounded-xl btn-primary`}
           >
             {totalVariants} Variants

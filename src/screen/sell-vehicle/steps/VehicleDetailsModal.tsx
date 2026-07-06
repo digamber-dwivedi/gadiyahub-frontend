@@ -61,7 +61,7 @@ export default function VehicleDetailsModal({
                   <div>
                     <p className="text-sm text-gray-500">{label}</p>
                     <p className="font-semibold text-sm">
-                      {renderValue(editableData[key], key)}
+                      {renderValue(editableData[key as keyof typeof editableData], key as keyof VehicleFormData)}
                     </p>
                   </div>
                 </div>

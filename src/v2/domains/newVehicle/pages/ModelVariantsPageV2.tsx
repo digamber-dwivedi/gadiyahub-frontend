@@ -1,7 +1,7 @@
 import React from "react";
 
 import CommonHeadCard from "@/screen/model-detailsV2/common/CommonHeadCard";
-import VariantList from "@/screen/variant-list/VariantList";
+import VariantList from "@/screen/Variant-list/VariantList";
 import NewFaq from "@/screen/faq/NewFaq";
 import type { V2VariantsPageData } from "../types/variants.types";
 import HybridVehicles from "@/screen/home/HybridVehicles";

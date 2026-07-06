@@ -14,14 +14,16 @@ const NewVehicleCarGrid: React.FC<CarGridProps> = ({ cars }) => {
           <NewVehicleCard
             key={car.id}
             id={car.id}
+            categoryName={car.categoryName}
+            slug={car.slug}
             name={car.name}
             minPrice={car.minPrice || 0}
             maxPrice={car.maxPrice || 0}
             imagePath={car.imagePath || ""}
-            milage={car.milage || 0}
-            cc={car.cc || 0}
+            milage={Number(car.milage) || 0}
+            cc={Number(car.cc) || 0}
             totalVariants={car.totalVariants || 1}
-            emi_StartFrom={car.emi_StartFrom }
+            emi_StartFrom={car.emi_StartFrom}
           />
         ))}
       </div>

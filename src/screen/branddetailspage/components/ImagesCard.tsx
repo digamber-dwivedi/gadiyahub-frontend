@@ -9,10 +9,10 @@ import type { ImagesCardType } from "../types/brandType";
 
 interface Props {
   car: ImagesCardType;
-  onOpenGallery: () => void;
+  onOpenGallery?: () => void;
 }
 
-const ImagesCard = ({ car, onOpenGallery }: Props) => {
+const ImagesCard = ({ car, onOpenGallery = () => {} }: Props) => {
   if (!car) return null;
 
   return (

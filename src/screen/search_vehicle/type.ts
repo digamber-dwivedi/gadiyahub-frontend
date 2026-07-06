@@ -1,6 +1,7 @@
 export interface ElectricCardProps {
   vehicle: {
     slug: string;
+    categoryName?: string;
     variantId?: number;
     name?: string;
     maxPrice: number;

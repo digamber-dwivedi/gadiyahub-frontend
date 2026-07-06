@@ -73,7 +73,8 @@ const ExploreSubcategory = ({
           loading={false}
           renderSlide={(item) => {
             const vehicle = {
-              id: item.id,
+              slug: item.slug,
+              categoryName: item.categoryName,
               name: item.name,
               minPrice: item.minPrice ?? 0,
               maxPrice: item.maxPrice ?? 0,

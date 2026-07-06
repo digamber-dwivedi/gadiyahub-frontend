@@ -9,6 +9,7 @@ export { default as VehicleCompareCard } from "./cards/VehicleCompareCard";
 
 export { default as BrandCard } from "./cards/BrandCard";
 export { default as VehicleGalleryCard } from "./cards/VehicleGalleryCard";
+export { default as ExploreFourVehicleCard } from "./cards/ExploreFourVehicleCard";
 
 // loading
 
